@@ -1,0 +1,279 @@
+.hero {
+  min-height: 100vh;
+  background: var(--chartreuse);
+  color: #171717;
+  padding: 25px 5vw 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-topline {
+  display: flex;
+  justify-content: space-between;
+  font-family: "Space Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  border-bottom: 1px solid #171717;
+  padding-bottom: 15px;
+}
+
+.hero-main {
+  min-height: 78vh;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 20px;
+}
+
+.hero-heading {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-intro {
+  font-family: "Space Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-bottom: 25px;
+}
+
+.hero-heading h1 {
+  font-family: "Anton", sans-serif;
+  font-size: clamp(5rem, 10.5vw, 10rem);
+  line-height: 0.78;
+  letter-spacing: -4px;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.hero-star {
+  color: var(--coral);
+  display: inline-block;
+  font-size: 0.5em;
+  vertical-align: top;
+  animation: starSpin 12s linear infinite;
+}
+
+.hero-outline {
+  color: transparent;
+  -webkit-text-stroke: 2px #171717;
+  margin-left: 10px;
+}
+
+.hero-bottom {
+  margin-top: 40px;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.hero-bottom p {
+  font-family: "Space Mono", monospace;
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+.hero-cta {
+  padding: 16px 22px;
+  background: var(--coral);
+  color: #fff9e9;
+  text-decoration: none;
+  font-family: "Space Mono", monospace;
+  font-size: 10px;
+  transition: 0.3s ease;
+}
+
+.hero-cta:hover {
+  background: #171717;
+  transform: translateY(-5px);
+}
+
+.hero-cta span {
+  margin-left: 15px;
+  font-size: 16px;
+}
+
+/* PORTRAIT COMPOSITION */
+
+.hero-visual {
+  height: 570px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+}
+
+.hero-image-frame {
+  position: relative;
+  width: min(85%, 390px);
+  height: 490px;
+  background: #f04432;
+  border: 2px solid #171717;
+  transform: rotate(4deg);
+  box-shadow: 12px 12px 0 #171717;
+  z-index: 1;
+  translate: var(--portrait-x, 0) var(--portrait-y, 0);
+}
+
+.hero-image-frame::before {
+  content: "";
+  position: absolute;
+  inset: -14px 14px 14px -14px;
+  border: 2px solid #171717;
+  background: var(--chartreuse);
+  z-index: -1;
+}
+
+.hero-image-frame img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+.hero-sticker {
+  position: absolute;
+  z-index: 3;
+  border: 2px solid #171717;
+  padding: 13px 16px;
+  font-family: "Space Mono", monospace;
+  font-weight: bold;
+  font-size: 11px;
+  box-shadow: 4px 4px 0 #171717;
+}
+
+.hero-sticker-one {
+  top: 8%;
+  right: -1%;
+  background: var(--coral);
+  color: #fff9e9;
+  transform: rotate(9deg);
+}
+
+.hero-sticker-two {
+  bottom: 12%;
+  left: -3%;
+  background: #fff9e9;
+  transform: rotate(-8deg);
+}
+
+.hero-number {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  font-family: "Space Mono", monospace;
+  font-size: 10px;
+}
+
+.hero-marquee {
+  width: calc(100% + 10vw);
+  margin-left: -5vw;
+  background: #171717;
+  color: var(--chartreuse);
+  overflow: hidden;
+  padding: 17px 0;
+  white-space: nowrap;
+}
+
+.hero-marquee-track {
+  width: max-content;
+  font-family: "Anton", sans-serif;
+  font-size: 24px;
+  letter-spacing: 2px;
+  animation: marqueeMove 22s linear infinite;
+}
+
+@keyframes marqueeMove {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes starSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .hero-main {
+    grid-template-columns: 1fr 0.85fr;
+    gap: 10px;
+  }
+
+  .hero-heading h1 {
+    font-size: clamp(4.5rem, 10vw, 7rem);
+    letter-spacing: -3px;
+  }
+
+  .hero-image-frame {
+    width: 85%;
+    height: 390px;
+  }
+
+  .hero-visual {
+    height: 460px;
+  }
+
+  .hero-bottom {
+    gap: 15px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .hero {
+    padding: 18px 5vw 0;
+  }
+
+  .hero-topline {
+    font-size: 8px;
+    letter-spacing: 0.5px;
+  }
+
+  .hero-main {
+    grid-template-columns: 1fr;
+    padding: 55px 0 35px;
+  }
+
+  .hero-heading h1 {
+    font-size: clamp(5rem, 17vw, 8rem);
+    letter-spacing: -3px;
+  }
+
+  .hero-outline {
+    -webkit-text-stroke-width: 1.5px;
+  }
+
+  .hero-bottom {
+    margin-top: 30px;
+  }
+
+  .hero-visual {
+    height: 430px;
+    margin-top: 15px;
+  }
+
+  .hero-image-frame {
+    width: 75%;
+    height: 370px;
+  }
+
+  .hero-sticker-one {
+    right: 3%;
+  }
+
+  .hero-sticker-two {
+    left: 2%;
+  }
+
+  .hero-number {
+    right: 5%;
+  }
+}

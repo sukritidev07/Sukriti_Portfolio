@@ -1,0 +1,76 @@
+@media (pointer: fine) {
+  body,
+  body * {
+    cursor: none !important;
+  }
+
+  .custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 42px;
+    height: 42px;
+    border: 1.5px solid #171717;
+    background: rgba(255, 249, 233, 0.75);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 100000;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(3px);
+    transition:
+      width 0.3s ease,
+      height 0.3s ease,
+      background 0.3s ease,
+      border-color 0.3s ease;
+  }
+
+  .custom-cursor::after {
+    content: attr(data-label);
+    font-family: "Space Mono", monospace;
+    font-size: 9px;
+    font-weight: bold;
+    color: #171717;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 6px;
+    background: var(--coral);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 100001;
+    transform: translate(-50%, -50%);
+  }
+
+  .custom-cursor.cursor-hover {
+    width: 75px;
+    height: 75px;
+    background: var(--chartreuse);
+    border-color: #171717;
+  }
+
+  .custom-cursor.cursor-hover::after {
+    opacity: 1;
+  }
+
+  .custom-cursor.cursor-click {
+    width: 30px;
+    height: 30px;
+    background: var(--coral);
+  }
+}
+
+@media (pointer: coarse) {
+  .custom-cursor,
+  .cursor-dot {
+    display: none;
+  }
+}

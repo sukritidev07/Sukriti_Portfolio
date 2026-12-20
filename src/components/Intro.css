@@ -1,0 +1,150 @@
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--coral);
+  isolation: isolate;
+}
+
+.paper-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.tear-shadow {
+  fill: none;
+  stroke: rgba(75, 10, 5, 0.75);
+  stroke-width: 13;
+  stroke-linejoin: bevel;
+  filter: url(#tear-shadow);
+}
+
+.tear-highlight {
+  fill: none;
+  stroke: rgba(255, 205, 170, 0.9);
+  stroke-width: 4;
+  stroke-linejoin: bevel;
+  opacity: 0.85;
+}
+
+.intro-content {
+  position: relative;
+  z-index: 3;
+  width: min(1100px, 90%);
+  text-align: center;
+  color: #fff9e9;
+}
+
+.intro-eyebrow {
+  font-family: "Space Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-bottom: 35px;
+}
+
+.intro-content h1 {
+  font-family: "Anton", sans-serif;
+  font-size: clamp(4.5rem, 12vw, 11rem);
+  line-height: 0.82;
+  letter-spacing: -5px;
+  font-weight: 400;
+  margin: 0;
+}
+
+.intro-content h1 span {
+  color: var(--chartreuse);
+}
+
+.intro-subtitle {
+  font-family: "Space Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-top: 35px;
+}
+
+.intro-button {
+  margin-top: 35px;
+  padding: 17px 32px;
+  border: 2px solid #fff9e9;
+  background: var(--chartreuse);
+  color: var(--ink);
+  font-family: "Space Mono", monospace;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.intro-button span {
+  display: inline-block;
+  margin-left: 12px;
+  font-size: 18px;
+}
+
+.intro-button:hover {
+  background: #171717;
+  color: var(--chartreuse);
+  transform: translateY(-4px);
+}
+
+.intro-footer {
+  position: absolute;
+  top: calc(100vh - 55px);
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  font-family: "Space Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+@media (max-width: 768px) {
+  .intro-content {
+    width: 92%;
+  }
+
+  .intro-content h1 {
+    font-size: clamp(4rem, 16vw, 7rem);
+    letter-spacing: -2px;
+  }
+
+  .intro-eyebrow {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .intro-subtitle {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .intro-footer {
+    font-size: 7px;
+    letter-spacing: 0.5px;
+  }
+}
+
+@media (max-width: 420px) {
+  .intro-content h1 {
+    font-size: 16vw;
+  }
+
+  .intro-footer {
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+  }
+}

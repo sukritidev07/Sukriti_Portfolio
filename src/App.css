@@ -1,0 +1,52 @@
+.website {
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  width: 100%;
+  height: 4px;
+  background: var(--burnt-coral);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Space Mono", monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.section-label::before {
+  content: "";
+  width: 34px;
+  height: 1px;
+  background: currentColor;
+}
+
+.section-heading {
+  max-width: 1100px;
+  font-family: "Anton", sans-serif;
+  font-size: clamp(4rem, 9vw, 9.5rem);
+  line-height: 0.86;
+  letter-spacing: -3px;
+  text-transform: uppercase;
+}
+
+@media (max-width: 650px) {
+  .section-heading {
+    font-size: clamp(3.25rem, 15vw, 5.25rem);
+    letter-spacing: -2px;
+  }
+}

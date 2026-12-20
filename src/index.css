@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap');
+
+@import "tailwindcss";
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  background: #fff9e9;
+  color: #171717;
+
+  --chartreuse: #d6ff00;
+  --lilac: #b9a7e8;
+  --coral: #ff654d;
+  --aubergine: #24152e;
+  --pistachio: #dce8b5;
+  --periwinkle: #777bff;
+  --cream: #fff9e9;
+  --ink: #171717;
+  --petrol: #173e43;
+  --peach: #edb89e;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto;
+  overflow-x: hidden;
+}
+
+body {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--chartreuse);
+  color: var(--ink);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
